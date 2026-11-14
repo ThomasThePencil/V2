@@ -18,6 +18,7 @@ namespace V2.StatusEffects.Vanilla.Debuffs
 				return;
 
 			player.electrified = true;
+			Lighting.AddLight((int)player.Center.X / 16, (int)player.Center.Y / 16, 0.3f, 0.8f, 1.1f);
 			player.AddHealthRegenEffect(
 				healthPerSecond: (player) =>
 				{

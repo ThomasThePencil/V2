@@ -21,6 +21,7 @@ namespace V2.StatusEffects.Vanilla.Buffs
 			if (type != BuffID.RapidHealing)
 				return;
 
+			player.palladiumRegen = true;
 			player.AddHealthRegenEffect(
 				healthPerSecond: HealthRegenFlat,
 				modifyHealthRegenTimeMethod: ModifyHealthRegenTime

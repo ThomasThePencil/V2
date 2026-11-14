@@ -493,7 +493,7 @@ namespace V2.PlayerHandling
 		public static void Detour_UpdateBuffs(Player player)
 		{
 			if (player.soulDrain > 0 && player.whoAmI == Main.myPlayer)
-				player.AddBuff(151, 2);
+				player.AddBuff(BuffID.SoulDrain, 2);
 
 			if (Main.dontStarveWorld)
 				player.UpdateStarvingState(withEmote: true);
@@ -517,7 +517,7 @@ namespace V2.PlayerHandling
 				//TML: This will be used at the very end of player scope.
 				int originalIndex = j;
 
-				if (player.buffType[j] == 1)
+				if (player.buffType[j] == BuffID.ObsidianSkin)
 				{
 					player.lavaImmune = true;
 					player.fireWalk = true;
@@ -529,159 +529,149 @@ namespace V2.PlayerHandling
 					player.mount.SetMount(buffMountData.mountID, player, buffMountData.faceLeft);
 					player.buffTime[j] = 10;
 				}
-				else if (player.buffType[j] == 158)
+				else if (player.buffType[j] == BuffID.StarInBottle)
 				{
 					player.manaRegenDelayBonus += 0.5f;
 					player.manaRegenBonus += 10;
 				}
-				else if (player.buffType[j] == 159)
+				else if (player.buffType[j] == BuffID.Sharpened)
 				{
 					player.GetArmorPenetration(DamageClass.Melee) += 12;
 				}
-				else if (player.buffType[j] == 192)
+				else if (player.buffType[j] == BuffID.SugarRush)
 				{
 					player.pickSpeed -= 0.2f;
 					player.moveSpeed += 0.2f;
 				}
-				else if (player.buffType[j] == 321)
+				else if (player.buffType[j] == BuffID.BrainOfConfusionBuff)
 				{
 					player.GetCritChance(DamageClass.Generic) += 10;
 					player.GetDamage(DamageClass.Summon) += 0.1f;
 				}
-				else if (player.buffType[j] == 3)
-				{
-					player.moveSpeed += 0.25f;
-				}
-				else if (player.buffType[j] == 4)
+				else if (player.buffType[j] == BuffID.Gills)
 				{
 					player.gills = true;
 				}
-				else if (player.buffType[j] == 5)
+				else if (player.buffType[j] == BuffID.Ironskin)
 				{
 					player.statDefense += 8;
 				}
-				else if (player.buffType[j] == 6)
+				else if (player.buffType[j] == BuffID.ManaRegeneration)
 				{
 					player.manaRegenBuff = true;
 				}
-				else if (player.buffType[j] == 7)
+				else if (player.buffType[j] == BuffID.MagicPower)
 				{
 					player.GetDamage(DamageClass.Magic) += 0.2f;
 				}
-				else if (player.buffType[j] == 8)
+				else if (player.buffType[j] == BuffID.Featherfall)
 				{
 					player.slowFall = true;
 				}
-				else if (player.buffType[j] == 9)
+				else if (player.buffType[j] == BuffID.Spelunker)
 				{
 					player.findTreasure = true;
 				}
-				else if (player.buffType[j] == 343)
+				else if (player.buffType[j] == BuffID.BiomeSight)
 				{
 					player.biomeSight = true;
 				}
-				else if (player.buffType[j] == 10)
+				else if (player.buffType[j] == BuffID.Invisibility)
 				{
 					player.invis = true;
 				}
-				else if (player.buffType[j] == 11)
+				else if (player.buffType[j] == BuffID.Shine)
 				{
 					Lighting.AddLight((int)(player.position.X + (float)(player.width / 2)) / 16, (int)(player.position.Y + (float)(player.height / 2)) / 16, 0.8f, 0.95f, 1f);
 				}
-				else if (player.buffType[j] == 12)
+				else if (player.buffType[j] == BuffID.NightOwl)
 				{
 					player.nightVision = true;
 				}
-				else if (player.buffType[j] == 13)
+				else if (player.buffType[j] == BuffID.Battle)
 				{
 					player.enemySpawns = true;
 				}
-				else if (player.buffType[j] == 14)
+				else if (player.buffType[j] == BuffID.Thorns)
 				{
 					if (player.thorns < 1f)
 						player.thorns = 1f;
 				}
-				else if (player.buffType[j] == 15)
+				else if (player.buffType[j] == BuffID.WaterWalking)
 				{
 					player.waterWalk = true;
 				}
-				else if (player.buffType[j] == 16)
+				else if (player.buffType[j] == BuffID.Archery)
 				{
 					player.archery = true;
-
-					//TML: Moved from PickAmmo, as StatModifier allows multiplicative buffs to be 'registered' alongside additive ones.
 					player.arrowDamage *= 1.1f;
 				}
-				else if (player.buffType[j] == 17)
+				else if (player.buffType[j] == BuffID.Hunter)
 				{
 					player.detectCreature = true;
 				}
-				else if (player.buffType[j] == 18)
+				else if (player.buffType[j] == BuffID.Gravitation)
 				{
 					player.gravControl = true;
 				}
-				else if (player.buffType[j] == 30)
+				else if (player.buffType[j] == BuffID.Bleeding)
 				{
 					player.bleed = true;
 				}
-				else if (player.buffType[j] == 31)
+				else if (player.buffType[j] == BuffID.Confused)
 				{
 					player.confused = true;
 				}
-				else if (player.buffType[j] == 32)
+				else if (player.buffType[j] == BuffID.Slow)
 				{
 					player.slow = true;
 				}
-				else if (player.buffType[j] == 35)
+				else if (player.buffType[j] == BuffID.Silenced)
 				{
 					player.silence = true;
 				}
-				else if (player.buffType[j] == 160)
+				else if (player.buffType[j] == BuffID.Dazed)
 				{
 					player.dazed = true;
 				}
-				else if (player.buffType[j] == 46)
+				else if (player.buffType[j] == BuffID.Chilled)
 				{
 					player.chilled = true;
 				}
-				else if (player.buffType[j] == 47)
+				else if (player.buffType[j] == BuffID.Frozen)
 				{
 					player.frozen = true;
 				}
-				else if (player.buffType[j] == 156)
+				else if (player.buffType[j] == BuffID.Stoned)
 				{
 					player.stoned = true;
 				}
-				else if (player.buffType[j] == 69)
+				else if (player.buffType[j] == BuffID.Ichor)
 				{
 					player.ichor = true;
 					player.statDefense -= 15;
 				}
-				else if (player.buffType[j] == 36)
+				else if (player.buffType[j] == BuffID.BrokenArmor)
 				{
 					player.brokenArmor = true;
 				}
-				else if (player.buffType[j] == 48)
+				else if (player.buffType[j] == BuffID.Honey)
 				{
 					player.honey = true;
 				}
-				else if (player.buffType[j] == 59)
+				else if (player.buffType[j] == BuffID.ShadowDodge)
 				{
 					player.shadowDodge = true;
 				}
-				else if (player.buffType[j] == 93)
+				else if (player.buffType[j] == BuffID.AmmoBox)
 				{
 					player.ammoBox = true;
 				}
-				else if (player.buffType[j] == 58)
-				{
-					player.palladiumRegen = true;
-				}
-				else if (player.buffType[j] == 306)
+				else if (player.buffType[j] == BuffID.TitaniumStorm)
 				{
 					player.hasTitaniumStormBuff = true;
 				}
-				else if (player.buffType[j] == 88)
+				else if (player.buffType[j] == BuffID.ChaosState)
 				{
 					player.chaosState = true;
 				}
@@ -689,99 +679,95 @@ namespace V2.PlayerHandling
 				{
 					player.statDefense += 5;
 				}
-				else if (player.buffType[j] == 311)
+				else if (player.buffType[j] == BuffID.ScytheWhipPlayerBuff)
 				{
 					player.GetAttackSpeed(DamageClass.SummonMeleeSpeed) += 0.35f;
 				}
-				else if (player.buffType[j] == 308)
+				else if (player.buffType[j] == BuffID.SwordWhipPlayerBuff)
 				{
 					player.GetAttackSpeed(DamageClass.SummonMeleeSpeed) += 0.25f;
 				}
-				else if (player.buffType[j] == 314)
+				else if (player.buffType[j] == BuffID.ThornWhipPlayerBuff)
 				{
 					player.GetAttackSpeed(DamageClass.SummonMeleeSpeed) += 0.12f;
 				}
-				else if (player.buffType[j] == 312)
+				else if (player.buffType[j] == BuffID.CoolWhipPlayerBuff)
 				{
 					player.coolWhipBuff = true;
 				}
-				else if (player.buffType[j] == 63)
+				else if (player.buffType[j] == BuffID.Panic)
 				{
 					player.moveSpeed += 1f;
 				}
-				else if (player.buffType[j] == 104)
+				else if (player.buffType[j] == BuffID.Mining)
 				{
 					player.pickSpeed -= 0.25f;
 				}
-				else if (player.buffType[j] == 105)
+				else if (player.buffType[j] == BuffID.Heartreach)
 				{
 					player.lifeMagnet = true;
 				}
-				else if (player.buffType[j] == 106)
+				else if (player.buffType[j] == BuffID.Calm)
 				{
 					player.calmed = true;
 				}
-				else if (player.buffType[j] == 121)
+				else if (player.buffType[j] == BuffID.Fishing)
 				{
 					player.fishingSkill += 15;
 				}
-				else if (player.buffType[j] == 122)
+				else if (player.buffType[j] == BuffID.Sonar)
 				{
 					player.sonarPotion = true;
 				}
-				else if (player.buffType[j] == 123)
+				else if (player.buffType[j] == BuffID.Crate)
 				{
 					player.cratePotion = true;
 				}
-				else if (player.buffType[j] == 107)
+				else if (player.buffType[j] == BuffID.Builder)
 				{
 					player.tileSpeed += 0.25f;
 					player.wallSpeed += 0.25f;
 					player.blockRange++;
 				}
-				else if (player.buffType[j] == 108)
+				else if (player.buffType[j] == BuffID.Titan)
 				{
 					player.kbBuff = true;
 				}
-				else if (player.buffType[j] == 109)
+				else if (player.buffType[j] == BuffID.Flipper)
 				{
 					player.ignoreWater = true;
 					player.accFlipper = true;
 				}
-				else if (player.buffType[j] == 110)
+				else if (player.buffType[j] == BuffID.Summoning)
 				{
 					player.maxMinions++;
 				}
-				else if (player.buffType[j] == 150)
+				else if (player.buffType[j] == BuffID.Bewitched)
 				{
 					player.maxMinions++;
 				}
-				else if (player.buffType[j] == 348)
+				else if (player.buffType[j] == BuffID.WarTable)
 				{
 					player.maxTurrets++;
 				}
-				else if (player.buffType[j] == 111)
+				else if (player.buffType[j] == BuffID.Dangersense)
 				{
 					player.dangerSense = true;
 				}
-				else if (player.buffType[j] == 112)
+				else if (player.buffType[j] == BuffID.AmmoReservation)
 				{
 					player.ammoPotion = true;
 				}
-				else if (player.buffType[j] == 113)
+				else if (player.buffType[j] == BuffID.Lifeforce)
 				{
 					player.lifeForce = true;
 					player.statLifeMax2 += player.statLifeMax / 5 / 20 * 20;
 				}
-				else if (player.buffType[j] == 114)
+				else if (player.buffType[j] == BuffID.Endurance)
 				{
 					player.endurance += 0.1f;
 				}
-				else if (player.buffType[j] == 115)
-				{
-					player.GetCritChance(DamageClass.Generic) += 10;
-				}
-				else if (player.buffType[j] == 116)
+				else if (player.buffType[j] == BuffID.Inferno)
 				{
 					player.inferno = true;
 					Lighting.AddLight((int)(player.Center.X / 16f), (int)(player.Center.Y / 16f), 0.65f, 0.4f, 0.1f);
@@ -824,10 +810,6 @@ namespace V2.PlayerHandling
 						}
 					}
 				}
-				else if (player.buffType[j] == 117)
-				{
-					player.GetDamage(DamageClass.Generic) += 0.1f;
-				}
 				else if (player.buffType[j] == 119)
 				{
 					player.loveStruck = true;
@@ -851,11 +833,6 @@ namespace V2.PlayerHandling
 						else
 							player.luckPotion = 1;
 					}
-				}
-				else if (player.buffType[j] == 144)
-				{
-					player.electrified = true;
-					Lighting.AddLight((int)player.Center.X / 16, (int)player.Center.Y / 16, 0.3f, 0.8f, 1.1f);
 				}
 				else if (player.buffType[j] == 94)
 				{
@@ -1617,229 +1594,62 @@ namespace V2.PlayerHandling
 					player.moveSpeed *= 1.1f;
 					player.sunflower = true;
 				}
-				else if (player.buffType[j] == 19)
-				{
-					player.buffTime[j] = 18000;
-					player.lightOrb = true;
-					bool flag3 = true;
-					if (player.ownedProjectileCounts[18] > 0)
-						flag3 = false;
-
-					if (flag3 && player.whoAmI == Main.myPlayer)
-						Projectile.NewProjectile(player.GetSource_Buff(j), player.position.X + (float)(player.width / 2), player.position.Y + (float)(player.height / 2), 0f, 0f, 18, 0, 0f, player.whoAmI);
-				}
-				else if (player.buffType[j] == 155)
-				{
-					player.buffTime[j] = 18000;
-					player.crimsonHeart = true;
-					bool flag4 = true;
-					if (player.ownedProjectileCounts[500] > 0)
-						flag4 = false;
-
-					if (flag4 && player.whoAmI == Main.myPlayer)
-						Projectile.NewProjectile(player.GetSource_Buff(j), player.position.X + (float)(player.width / 2), player.position.Y + (float)(player.height / 2), 0f, 0f, 500, 0, 0f, player.whoAmI);
-				}
-				else if (player.buffType[j] == 191)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.companionCube, 653);
-				}
-				else if (player.buffType[j] == 202)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagDD2Dragon, 701);
-				}
-				else if (player.buffType[j] == 217)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagUpbeatStar, 764);
-				}
-				else if (player.buffType[j] == 219)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagBabyShark, 774);
-				}
-				else if (player.buffType[j] == 258)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagLilHarpy, 815);
-				}
-				else if (player.buffType[j] == 259)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagFennecFox, 816);
-				}
-				else if (player.buffType[j] == 260)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagGlitteryButterfly, 817);
-				}
-				else if (player.buffType[j] == 261)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagBabyImp, 821);
-				}
-				else if (player.buffType[j] == 262)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagBabyRedPanda, 825);
-				}
-				else if (player.buffType[j] == 264)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagPlantero, 854);
-				}
-				else if (player.buffType[j] == 266)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagDynamiteKitten, 858);
-				}
-				else if (player.buffType[j] == 267)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagBabyWerewolf, 859);
-				}
-				else if (player.buffType[j] == 268)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagShadowMimic, 860);
-				}
-				else if (player.buffType[j] == 274)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagVoltBunny, 875);
-				}
-				else if (player.buffType[j] == 284)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagKingSlimePet, 881);
-				}
-				else if (player.buffType[j] == 285)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagEyeOfCthulhuPet, 882);
-				}
-				else if (player.buffType[j] == 286)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagEaterOfWorldsPet, 883);
-				}
-				else if (player.buffType[j] == 287)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagBrainOfCthulhuPet, 884);
-				}
-				else if (player.buffType[j] == 288)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagSkeletronPet, 885);
-				}
-				else if (player.buffType[j] == 289)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagQueenBeePet, 886);
-				}
-				else if (player.buffType[j] == 290)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagDestroyerPet, 887);
-				}
-				else if (player.buffType[j] == 291)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagTwinsPet, 888);
-				}
-				else if (player.buffType[j] == 292)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagSkeletronPrimePet, 889);
-				}
-				else if (player.buffType[j] == 293)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagPlanteraPet, 890);
-				}
-				else if (player.buffType[j] == 294)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagGolemPet, 891);
-				}
-				else if (player.buffType[j] == 295)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagDukeFishronPet, 892);
-				}
-				else if (player.buffType[j] == 296)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagLunaticCultistPet, 893);
-				}
-				else if (player.buffType[j] == 297)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagMoonLordPet, 894);
-				}
-				else if (player.buffType[j] == 298)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagFairyQueenPet, 895);
-				}
-				else if (player.buffType[j] == 299)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagPumpkingPet, 896);
-				}
-				else if (player.buffType[j] == 300)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagEverscreamPet, 897);
-				}
-				else if (player.buffType[j] == 301)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagIceQueenPet, 898);
-				}
-				else if (player.buffType[j] == 302)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagMartianPet, 899);
-				}
-				else if (player.buffType[j] == 303)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagDD2OgrePet, 900);
-				}
-				else if (player.buffType[j] == 304)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagDD2BetsyPet, 901);
-				}
-				else if (player.buffType[j] == 317)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagQueenSlimePet, 934);
-				}
-				else if (player.buffType[j] == 327)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagBerniePet, 956);
-				}
-				else if (player.buffType[j] == 328)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagGlommerPet, 957);
-				}
-				else if (player.buffType[j] == 329)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagDeerclopsPet, 958);
-				}
-				else if (player.buffType[j] == 330)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagPigPet, 959);
-				}
-				else if (player.buffType[j] == 331)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagChesterPet, 960);
-				}
+				else if (player.buffType[j] == BuffID.ShadowOrb) player.DoPetHandlerBuff(j, ref player.lightOrb, ProjectileID.ShadowOrb);
+				else if (player.buffType[j] == BuffID.CrimsonHeart) player.DoPetHandlerBuff(j, ref player.crimsonHeart, ProjectileID.CrimsonHeart);
+				else if (player.buffType[j] == 191) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.companionCube, 653);
+				else if (player.buffType[j] == 202) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagDD2Dragon, 701);
+				else if (player.buffType[j] == 217) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagUpbeatStar, 764);
+				else if (player.buffType[j] == 219) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagBabyShark, 774);
+				else if (player.buffType[j] == 258) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagLilHarpy, 815);
+				else if (player.buffType[j] == 259) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagFennecFox, 816);
+				else if (player.buffType[j] == 260) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagGlitteryButterfly, 817);
+				else if (player.buffType[j] == 261) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagBabyImp, 821);
+				else if (player.buffType[j] == 262) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagBabyRedPanda, 825);
+				else if (player.buffType[j] == 264) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagPlantero, 854);
+				else if (player.buffType[j] == 266) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagDynamiteKitten, 858);
+				else if (player.buffType[j] == 267) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagBabyWerewolf, 859);
+				else if (player.buffType[j] == 268) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagShadowMimic, 860);
+				else if (player.buffType[j] == 274) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagVoltBunny, 875);
+				else if (player.buffType[j] == 284) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagKingSlimePet, 881);
+				else if (player.buffType[j] == 285) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagEyeOfCthulhuPet, 882);
+				else if (player.buffType[j] == 286) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagEaterOfWorldsPet, 883);
+				else if (player.buffType[j] == 287) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagBrainOfCthulhuPet, 884);
+				else if (player.buffType[j] == 288) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagSkeletronPet, 885);
+				else if (player.buffType[j] == 289) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagQueenBeePet, 886);
+				else if (player.buffType[j] == 290) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagDestroyerPet, 887);
+				else if (player.buffType[j] == 291) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagTwinsPet, 888);
+				else if (player.buffType[j] == 292) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagSkeletronPrimePet, 889);
+				else if (player.buffType[j] == 293) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagPlanteraPet, 890);
+				else if (player.buffType[j] == 294) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagGolemPet, 891);
+				else if (player.buffType[j] == 295) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagDukeFishronPet, 892);
+				else if (player.buffType[j] == 296) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagLunaticCultistPet, 893);
+				else if (player.buffType[j] == 297) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagMoonLordPet, 894);
+				else if (player.buffType[j] == 298) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagFairyQueenPet, 895);
+				else if (player.buffType[j] == 299) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagPumpkingPet, 896);
+				else if (player.buffType[j] == 300) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagEverscreamPet, 897);
+				else if (player.buffType[j] == 301) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagIceQueenPet, 898);
+				else if (player.buffType[j] == 302) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagMartianPet, 899);
+				else if (player.buffType[j] == 303) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagDD2OgrePet, 900);
+				else if (player.buffType[j] == 304) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagDD2BetsyPet, 901);
+				else if (player.buffType[j] == 317) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagQueenSlimePet, 934);
+				else if (player.buffType[j] == 327) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagBerniePet, 956);
+				else if (player.buffType[j] == 328) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagGlommerPet, 957);
+				else if (player.buffType[j] == 329) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagDeerclopsPet, 958);
+				else if (player.buffType[j] == 330) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagPigPet, 959);
+				else if (player.buffType[j] == 331) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagChesterPet, 960);
 				else if (player.buffType[j] == 341)
 				{
 					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagKingSlimePet, 881);
 					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagQueenSlimePet, 934);
 				}
-				else if (player.buffType[j] == 345)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagJunimoPet, 994);
-				}
-				else if (player.buffType[j] == 349)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagBlueChickenPet, 998);
-				}
-				else if (player.buffType[j] == 351)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagSpiffo, 1003);
-				}
-				else if (player.buffType[j] == 352)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagCaveling, 1004);
-				}
-				else if (player.buffType[j] == 354)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagDirtiestBlock, 1018);
-				}
-				else if (player.buffType[j] == 200)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagDD2Gato, 703);
-				}
-				else if (player.buffType[j] == 201)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagDD2Ghost, 702);
-				}
-				else if (player.buffType[j] == 218)
-				{
-					player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagSugarGlider, 765);
-				}
+				else if (player.buffType[j] == 345) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagJunimoPet, 994);
+				else if (player.buffType[j] == 349) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagBlueChickenPet, 998);
+				else if (player.buffType[j] == 351) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagSpiffo, 1003);
+				else if (player.buffType[j] == 352) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagCaveling, 1004);
+				else if (player.buffType[j] == 354) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagDirtiestBlock, 1018);
+				else if (player.buffType[j] == 200) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagDD2Gato, 703);
+				else if (player.buffType[j] == 201) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagDD2Ghost, 702);
+				else if (player.buffType[j] == 218) player.BuffHandle_SpawnPetIfNeededAndSetTime(j, ref player.petFlagSugarGlider, 765);
 				else if (player.buffType[j] == 190)
 				{
 					player.buffTime[j] = 18000;
@@ -1966,16 +1776,9 @@ namespace V2.PlayerHandling
 				}
 				else if (player.buffType[j] == BuffID.ZephyrFish) player.DoPetHandlerBuff(j, ref player.zephyrfish, ProjectileID.ZephyrFish);
 				else if (player.buffType[j] == BuffID.MiniMinotaur) player.DoPetHandlerBuff(j, ref player.miniMinotaur, ProjectileID.MiniMinotaur);
-				else if (player.buffType[j] == 70)
-				{
-					player.venom = true;
-				}
-				else if (player.buffType[j] == 20)
-				{
-					player.poisoned = true;
-				}
 				else if (player.buffType[j] == 21)
 				{
+					// to-do: make potionDelay a wrapper for buffTime[j] where j is the index of Potion Sickness maybe?
 					player.potionDelay = player.buffTime[j];
 				}
 				else if (player.buffType[j] == 22)
@@ -1991,10 +1794,6 @@ namespace V2.PlayerHandling
 					player.noItems = true;
 					player.cursed = true;
 				}
-				else if (player.buffType[j] == 24)
-				{
-					player.onFire = true;
-				}
 				else if (player.buffType[j] == 103)
 				{
 					player.dripping = true;
@@ -2007,29 +1806,9 @@ namespace V2.PlayerHandling
 				{
 					player.drippingSparkleSlime = true;
 				}
-				else if (player.buffType[j] == 67)
-				{
-					player.burned = true;
-				}
 				else if (player.buffType[j] == 68)
 				{
 					player.suffocating = true;
-				}
-				else if (player.buffType[j] == 39)
-				{
-					player.onFire2 = true;
-				}
-				else if (player.buffType[j] == 323)
-				{
-					player.onFire3 = true;
-				}
-				else if (player.buffType[j] == 44)
-				{
-					player.onFrostBurn = true;
-				}
-				else if (player.buffType[j] == 324)
-				{
-					player.onFrostBurn2 = true;
 				}
 				else if (player.buffType[j] == 353)
 				{
