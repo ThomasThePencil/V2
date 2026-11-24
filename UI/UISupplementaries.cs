@@ -22,21 +22,21 @@ namespace V2.UI
 		/// - Makes use of <see cref="TextSnippet"/>s instead of <see cref="string"/>s, preserving the effects of chat tags.<br/>
 		/// - Allows you to choose what bounding box is utilized, unlike the original method.<br/>
 		/// </summary>
-		/// <param name="spriteBatch"></param>
-		/// <param name="boundingBox"></param>
-		/// <param name="boundingBoxTileSize"></param>
-		/// <param name="boundingBoxDrawColor"></param>
-		/// <param name="text"></param>
-		/// <param name="baseTextColor"></param>
-		/// <param name="baseShadowColor"></param>
-		/// <param name="maxWidth"></param>
-		/// <param name="maxLines"></param>
+		/// <param name="spriteBatch">Virtually always refers to <see cref="Main.spriteBatch"/>.</param>
+		/// <param name="boundingBox">The bounding box tileset to be used for this tooltip.</param>
+		/// <param name="boundingBoxTileSize">The size of each square tile in the bounding box tileset, in pixels.</param>
+		/// <param name="boundingBoxDrawColor">The color to use for drawing the bounding box.<br/>In most cases, you will want to set this to <see cref="Color.White"/>.</param>
+		/// <param name="text">The text to be drawn in this tooltip!</param>
+		/// <param name="baseTextColor">The color to use for drawing the bounding box.<br/>In standard cases, you will want to set this to <see cref="Color.White"/>.</param>
+		/// <param name="baseShadowColor">The color to use for drawing the bounding box.<br/>In standard cases, you will want to set this to <see cref="Color.Black"/>.</param>
+		/// <param name="maxWidth">The maximum width of this tooltip, in pixels. Used for text wrapping.</param>
+		/// <param name="maxLines">The maximum number of lines this tooltip can have.</param>
 		public static void DrawMouseTooltipWithTilesBoundingBox(SpriteBatch spriteBatch, Texture2D boundingBox, float boundingBoxTileSize,
 			Color boundingBoxDrawColor, string text, Color baseTextColor, Color baseShadowColor, float maxWidth, int maxLines)
 		{
 			List<List<TextSnippet>> smartWrappedText = Utils.WordwrapStringSmart(
 				text,
-				Color.White * (Main.mouseTextColor / 255f),
+				Color.White * (Main.mouseTextColor / 255f), // this is to emulate the light pulsin' effect which vanilla text has
 				FontAssets.MouseText.Value,
 				(int)maxWidth,
 				maxLines
@@ -46,7 +46,7 @@ namespace V2.UI
 			foreach (List<TextSnippet> line in smartWrappedText)
 			{
 				Vector2 lineMeasurement = ChatManager.GetStringSize(FontAssets.MouseText.Value, [.. line], Vector2.One);
-				// as the vertical (Y) measurement will always be the same, we only care about the horizontal length of the lines compared
+				// the vertical (Y) measurement will always be the same. therefore, we only give a shit about the width of these lines, for wrappin' purposes
 				if (lineMeasurement.X > largestLineSize.X)
 					largestLineSize = lineMeasurement;
 			}
@@ -57,9 +57,9 @@ namespace V2.UI
 			float actualProjectedWidth = (float)(widthInTiles + 1) * boundingBoxTileSize;
 			float actualProjectedHeight = (float)(smartWrappedText.Count + 1) * boundingBoxTileSize;
 
+			// these are to prevent the tooltip from reachin' outside the screen and thus bein' partially unreadable
 			if ((float)mouseOffset.X + Main.MouseScreen.X + (float)actualProjectedWidth > Main.screenWidth)
 				mouseOffset.X = (int)(Main.screenWidth - Main.MouseScreen.X - (float)actualProjectedWidth);
-
 			if ((float)mouseOffset.Y + Main.MouseScreen.Y + (float)actualProjectedHeight > Main.screenHeight)
 				mouseOffset.Y = (int)(Main.screenHeight - Main.MouseScreen.Y - (float)actualProjectedHeight);
 

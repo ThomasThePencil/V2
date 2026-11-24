@@ -139,6 +139,11 @@ namespace V2.UI.VoreBestiary
 				0f
 			);
 
+			void DrawTab_You()
+			{
+
+			}
+
 			void DrawTab_DivineIntervention()
 			{
 				Vector2 tabGenderPos = backdropPos + new Vector2(128, 128);
@@ -255,6 +260,40 @@ namespace V2.UI.VoreBestiary
 						);
 
 						DrawCategoryToggles(DISwitchCategory.Gender);
+
+						Rectangle genderTabHoverBox = new Rectangle(
+							(int)tabGenderPos.X,
+							(int)tabGenderPos.Y,
+							16,
+							16
+						);
+
+						if (genderTabHoverBox.Contains(Main.MouseScreen.ToPoint()))
+						{
+							if (Main.mouseLeft & Main.mouseLeftRelease)
+							{
+								Main.mouseLeftRelease = false;
+								SelectedDITab = DITab.Gender;
+								SoundEngine.PlaySound(SoundID.MenuTick);
+							}
+						}
+
+						Rectangle typeTabHoverBox = new Rectangle(
+							(int)tabTypePos.X,
+							(int)tabTypePos.Y,
+							16,
+							16
+						);
+
+						if (typeTabHoverBox.Contains(Main.MouseScreen.ToPoint()))
+						{
+							if (Main.mouseLeft & Main.mouseLeftRelease)
+							{
+								Main.mouseLeftRelease = false;
+								SelectedDITab = DITab.Type;
+								SoundEngine.PlaySound(SoundID.MenuTick);
+							}
+						}
 						break;
 					case DITab.Type:
 						spriteBatch.Draw(
@@ -288,11 +327,14 @@ namespace V2.UI.VoreBestiary
 
 			switch (SelectedTab)
 			{
-				case AEMTab.DivineIntervention:
-					DrawTab_DivineIntervention();
-					break;
 				case AEMTab.Starter:
 				default:
+					break;
+				case AEMTab.You:
+					DrawTab_You();
+					break;
+				case AEMTab.DivineIntervention:
+					DrawTab_DivineIntervention();
 					break;
 			}
 

@@ -217,7 +217,7 @@ DivineIntervention: {
 	TabOverview:
 		'''
 		Request divine protection* from preds you don't like!]
-		[c/{$Mods.V2.Colors.LightGray}:(* - Provided and controlled by the divines. Terms and conditions apply. Please speak to a qualified and certified Saint serving a deity, pray at the Sugar Goddess' Sacred Chapelle in Sveetia, or order a Glucoria's Gluttons Gallery waiter/waitress for more information.)
+		[c/{$Mods.V2.Colors.LightGray}:(* - Provided and controlled by the divines. Terms and conditions apply. Please speak to a qualified and certified Saint serving a deity, pray at the Great Sugar Goddess' Sacred Chapelle in the Sveetian capital, or order a Glucoria's Gluttons Gallery waiter/waitress for more information.)
 		'''
 	Overview:
 		'''
