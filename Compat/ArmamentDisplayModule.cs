@@ -1,19 +1,10 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using MonoMod.RuntimeDetour;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Reflection;
-using System.Reflection.Emit;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
-using Terraria.GameContent.Bestiary;
 using Terraria.ModLoader;
 using V2.Core;
-using V2.Items;
-using V2.PlayerHandling;
 
 namespace V2.Compat
 {
@@ -23,21 +14,22 @@ namespace V2.Compat
 
 	// no, if I wanna learn Harmony I'll go work on Lunch Break of Ruina
 	// -Thomas
+
+	// to-do: figure out how to make this module function w/o the need for a weakReference
+	// -Thomas
 	[JITWhenModsEnabled("WeaponDisplay")]
-	public class V2WeaponDisplay : V2CompatModule
+	public class ArmamentDisplayModule : CompatibilityModule
 	{
+		public override string CompatModName => "WeaponDisplay";
 		private delegate bool orig_PreDrawInWorld(WeaponDisplay.ItemInWorld.ItemLight self, Item item, SpriteBatch spriteBatch, Color lightColor, Color alphaColor, ref float rotation, ref float scale, int whoAmI);
 		internal static Hook WeaponDisplay_ItemInWorld_ItemLightHook;
 		private static readonly MethodInfo WeaponDisplay_ItemInWorld_ItemLight_MethodInfo =
 			typeof(WeaponDisplay.ItemInWorld.ItemLight).GetMethod("PreDrawInWorld");
-		public V2WeaponDisplay(Mod mod) : base(mod)
-		{
 
-		}
-
-		public override void ApplyCompatibility()
+		public override string LoadText => "Putting more armaments on full-view display...";
+		public override void LoadModule()
 		{
-			V2.Instance.Logger.Info("Applying patch: WeaponDisplay.ItemInWorld.ItemLight::PreDrawInWorld");
+			V2.Instance.Logger.Info("Reminding the world that light doesn't shine through guts...");
 			WeaponDisplay_ItemInWorld_ItemLightHook = new Hook(WeaponDisplay_ItemInWorld_ItemLight_MethodInfo, (orig_PreDrawInWorld orig, WeaponDisplay.ItemInWorld.ItemLight self, Item item, SpriteBatch spriteBatch, Color lightColor, Color alphaColor, ref float rotation, ref float scale, int whoAmI) =>
 			{
 				if (item.CurrentCaptor() is null)
@@ -48,10 +40,11 @@ namespace V2.Compat
 			WeaponDisplay_ItemInWorld_ItemLightHook.Apply();
 		}
 
-		public override void UnapplyCompatibility()
+		public override string UnloadText => "Moving some armaments to intestinal display...";
+		public override void UnloadModule()
 		{
-			if (WeaponDisplay_ItemInWorld_ItemLightHook is null) return;
-			WeaponDisplay_ItemInWorld_ItemLightHook.Undo();
+			V2.Instance.Logger.Info("Letting the world have its way with light shining through guts...");
+			WeaponDisplay_ItemInWorld_ItemLightHook?.Undo();
 			WeaponDisplay_ItemInWorld_ItemLightHook = null;
 		}
 	}

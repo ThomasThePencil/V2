@@ -1,18 +1,15 @@
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using System.Collections.Generic;
-using System.Linq;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.IO;
 using Terraria.ModLoader;
-using V2.Core.StruggleSystem;
-using V2.NPCs.Voraria.TownNPCs.Succubus;
-using V2.NPCs.Voraria.TownNPCs.Enigma;
-using V2.Items.Voraria.Consumables.PermanentUpgrades;
-using System;
-using V2.PlayerHandling;
 using V2.Compat;
+using V2.Core.StruggleSystem;
+using V2.NPCs.Voraria.TownNPCs.Enigma;
+using V2.NPCs.Voraria.TownNPCs.Succubus;
 
 namespace V2
 {
@@ -113,6 +110,7 @@ namespace V2
 
 			StruggleChartLoader.Load();
 
+			Instance.Logger.Info("Instating the intended laws of the universe...");
 			EngageVoraciousGameFuckery();
 		}
 
@@ -133,19 +131,8 @@ namespace V2
 				VoreProjectileBlacklist.Clear();
 			}
 
-			// Munchies handling
-			if(ModLoader.TryGetMod("munchies", out Mod munchies))
-			{
-				V2MunchiesCompat MunchiesCompat = new V2MunchiesCompat(munchies);
-				MunchiesCompat.ApplyCompatibility();
-
-			}
-
-			if(ModLoader.TryGetMod("WeaponDisplay", out Mod armamentdisplay))
-			{
-				V2WeaponDisplay ArmamentDisplayCompat = new V2WeaponDisplay(armamentdisplay);
-				ArmamentDisplayCompat.ApplyCompatibility();
-			}
+			Instance.Logger.Info("Inviting all the neighbors over for dinner...");
+			CompatibilityModuleHandler.LoadCompatModules();
 		}
 
 		public override void Unload()
@@ -153,8 +140,12 @@ namespace V2
 			VoreNPCBlacklist = null;
 			VoreProjectileBlacklist = null;
 
+			Instance.Logger.Info("Restoring the \"intended\" laws of the universe...");
+			CompatibilityModuleHandler.UnloadCompatModules();
+
 			StruggleChartLoader.Unload();
 
+			Instance.Logger.Info("Inviting all the neighbors to be dinner...");
 			DisengageVoraciousGameFuckery();
 
 			for (int i = 0; i < NPCID.Count; i++)

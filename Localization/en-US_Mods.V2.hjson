@@ -14,6 +14,39 @@ Keybinds: {
 	CheckAEM.DisplayName: Check Item AEM Entry
 }
 
+# this, as it stands now, is useless! because it turns out you can't localize console messages
+# this is fucked up
+Console: {
+	Main: {
+		DetourStep: {
+			Load: Instating the intended laws of the universe...
+			Unload: Restoring the "intended" laws of the universe...
+		}
+
+		CompatibilityStep: {
+			Load: Inviting all the neighbors over for dinner...
+			Unload: Inviting all the neighbors to be dinner...
+		}
+	}
+
+	Compatibility: {
+		Generic: {
+			LoadText: Loading compatibility module for {TargetModName}...
+			UnloadText: Unloading compatibility module for {TargetModName}...
+		}
+
+		Munchies: {
+			LoadText: Giving adventurers a case of the munchies...
+			UnloadText: Curing adventurers by stuffing them silly...
+		}
+
+		WeaponDisplay: {
+			LoadText: Putting more armaments on full-view display...
+			UnloadText: Moving some armaments to intestinal display...
+		}
+	}
+}
+
 Conditions: {
 	FullNPC: Sold if the shop NPC's stomach fullness is 0.75 or higher
 	BeginnerStatPoints: Sold if you have earned 10 or more stat points from pred goals

@@ -5,6 +5,7 @@ using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent.Biomes;
 using Terraria.Graphics.Renderers;
+using Terraria.Localization;
 using Terraria.ModLoader;
 using V2.Core;
 using V2.Core.MainDetours;
@@ -203,24 +204,19 @@ namespace V2
 			// On_Player.DropFromItem += PlayerDetours.Detour_DropFromItem;
 			// On_Player.DropItemFromExtractinator += PlayerDetours.Detour_DropItemFromExtractinator;
 			On_DeadMansChestBiome.TurnGoldChestIntoDeadMansChest += (orig, instance, position) => WorldGenDetours.TurnGoldChestIntoDeadMansChest(position);
-			On_WorldGen.SpreadInfectionToNearbyTile += (orig, x, y, conversionType, range) => WorldGenDetours.SpreadInfectionToNearbyTile(orig, x, y, conversionType, range);
-			On_WorldGen.SpreadGrass += (orig, i, j, dirt, grass, repeat, color) => WorldGenDetours.SpreadGrass(orig, i, j, dirt, grass, repeat, color);
-			On_WorldGen.hardUpdateWorld += (orig, i, j) => WorldGenDetours.hardUpdateWorld(orig, i, j);
+			On_WorldGen.SpreadInfectionToNearbyTile += WorldGenDetours.SpreadInfectionToNearbyTile;
+			On_WorldGen.SpreadGrass += WorldGenDetours.SpreadGrass;
+			On_WorldGen.hardUpdateWorld += WorldGenDetours.hardUpdateWorld;
 			//On_HiveBiome.Place += (orig, self, origin, structures) => WorldGenDetours.HiveBiome_Place(self, origin, structures);
 		}
 
 		public static void DisengageVoraciousGameFuckery()
 		{
-			if (NPCLoader_NPCAI_Hook is not null)
-			{
-				NPCLoader_NPCAI_Hook.Undo();
-				NPCLoader_NPCAI_Hook = null;
-			}
-			if (ProjectileLoader_ProjectileAI_Hook is not null)
-			{
-				ProjectileLoader_ProjectileAI_Hook.Undo();
-				ProjectileLoader_ProjectileAI_Hook = null;
-			}
+			NPCLoader_NPCAI_Hook?.Undo();
+			NPCLoader_NPCAI_Hook = null;
+
+			ProjectileLoader_ProjectileAI_Hook?.Undo();
+			ProjectileLoader_ProjectileAI_Hook = null;
 		}
 
 		private static void NoPotionsOrHeartsIfDigested(On_NPC.orig_DoDeathEvents_DropBossPotionsAndHearts orig, NPC npc, ref string typeName)
