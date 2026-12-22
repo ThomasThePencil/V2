@@ -1666,6 +1666,7 @@ PredPlayerGoals: {
 
 ItemName: {
 	Voraria: {
+		CheatItems: {
 			RoseFlower: Rose's Flower Pin
 			VenomDevItem: Venomizeous' Gaze
 			SecondBestAngelFeather: St. Promethia's Favorite Feather
