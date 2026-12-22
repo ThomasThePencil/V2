@@ -1666,6 +1666,12 @@ PredPlayerGoals: {
 
 ItemName: {
 	Voraria: {
+			RoseFlower: Rose's Flower Pin
+			VenomDevItem: Venomizeous' Gaze
+			SecondBestAngelFeather: St. Promethia's Favorite Feather
+			ServerMessageRelay: A Page of Thomas' Journal
+		}
+
 		Armor: {
 			CloverHeadAccessories: Clover's Snazzy Style
 			CloverSweater: Clover's Sweet Sweater
@@ -1674,13 +1680,6 @@ ItemName: {
 			FungalDress: Fungal Dress
 			ShroomiteHairpin: Shroomite Hairpin
 			ShroomiteDress: Shroomite Dress
-		}
-
-		CheatItems: {
-			RoseFlower: Rose's Flower Pin
-			VenomDevItem: Venomizeous' Gaze
-			SecondBestAngelFeather: St. Promethia's Favorite Feather
-			ServerMessageRelay: A Page of Thomas' Journal
 		}
 
 		Accessories: {
@@ -3531,179 +3530,71 @@ ItemTooltip: {
 			CloverArmorSetBonus: 7 defense, drastically increased struggling strength
 			FungalFairySetBonus: Enables eating regular projectiles, automatically eat projectiles that are about to hit you
 
-			CloverHeadAccessories: {
-				Short:
-					'''
-					7% increased critical strike chance
-					Increased maximum prey swallowing size and struggling strength
-					Slightly increased luck
-					'Three head accessories in one slot? Is that even legal?'
-					{$Mods.V2.ItemTooltip.Generic.CheckTheAEM}
-					'''
-				Long:
-					'''
-					[c/{$Mods.V2.Colors.GoodThing}:Increases critical strike chance] by [c/{$Mods.V2.Colors.Action}:7%].
-					[c/{$Mods.V2.Colors.GoodThing}:Increases luck] by [c/{$Mods.V2.Colors.Action}:0.3].
-					[c/{$Mods.V2.Colors.GoodThingVore}:Increases GLP] by [c/{$Mods.V2.Colors.Action}:5].
-					[c/{$Mods.V2.Colors.GoodThingVore}:Increases struggle strength] by [c/{$Mods.V2.Colors.Action}:75%].
-					'''
-				Flavor:
-					'''
-					Clover's choice of headwear. It is an amalgamation of items stuffed into a single slot.
-					It consists of:
-					- A four-leaf clover hair... hatpin?
-					- An awfully bright tophat.
-					- 'Felt Goggles', despite not actually being made of felt.
-					At first, Clover didn't actually like green that much, but eventually it grew on her.
-					'''
+			CloverHeadAccessories: 
+				'''
+				Increase critical strike chance
+				Increase swallow and struggling strengths
+				Make you slightly luckier
+				'Three head accessories in one slot? Is that even legal?'
+				{$Mods.V2.ItemTooltip.Generic.CheckTheAEM}
+				'''
 			}
 
-			CloverSweater: {
-				Short:
-					'''
-					7% increased critical strike chance
-					Increased struggle strength
-					Increased stomach capacity, struggling strength and food absorption rate
-					Slightly increased luck
-					'It's awfully comfortable. You could probably fall asleep standing just by wearing this...'
-					{$Mods.V2.ItemTooltip.Generic.CheckTheAEM}
-					'''
-				Long:
-					'''
-					[c/{$Mods.V2.Colors.GoodThing}:Increases critical strike chance] by [c/{$Mods.V2.Colors.Action}:7%].
-					[c/{$Mods.V2.Colors.GoodThing}:Increases luck] by [c/{$Mods.V2.Colors.Action}:0.1].
-					[c/{$Mods.V2.Colors.GoodThingVore}:Increases TUM] by [c/{$Mods.V2.Colors.Action}:8].
-					[c/{$Mods.V2.Colors.GoodThingVore}:Increases ABS] by [c/{$Mods.V2.Colors.Action}:6].
-					[c/{$Mods.V2.Colors.GoodThingVore}:Increases struggle strength] by [c/{$Mods.V2.Colors.Action}:100%].
-					'''
-				Flavor:
-					'''
-					One of Clover's many sweaters. It is pretty large for both you and her.
-					It is RIDICULOUS how soft and comfortable this thing is.
-					You'd think it's like, enchanted or somethi- OH WAIT it is.
-					'''
-			}
+			CloverSweater:
+				'''
+				Increases critical strike chance
+				Increased stomach capacity, struggling strength, and absorption strength
+				Makes you slightly luckier
+				'It's awfully comfortable. You could probably fall asleep standing just by wearing this...'
+				{$Mods.V2.ItemTooltip.Generic.CheckTheAEM}
+				'''
 
-			CloverStockings: {
-				Short:
-					'''
-					7% increased critical strike chance
-					20% increased movement speed
-					Increased struggling strength
-					Lowers stomach weight
-					Slightly increased luck
-					'They're more like thigh high socks, honestly.'
-					{$Mods.V2.ItemTooltip.Generic.CheckTheAEM}
-					'''
-				Long:
-					'''
-					[c/{$Mods.V2.Colors.GoodThing}:Increases critical strike chance] by [c/{$Mods.V2.Colors.Action}:7%].
-					[c/{$Mods.V2.Colors.GoodThing}:Increases luck] by [c/{$Mods.V2.Colors.Action}:0.1].
-					[c/{$Mods.V2.Colors.GoodThing}:Increases movement speed] by [c/{$Mods.V2.Colors.Action}:20%].
-					[c/{$Mods.V2.Colors.GoodThingVore}:Decreases stomach weight] by [c/{$Mods.V2.Colors.Action}:15%].
-					[c/{$Mods.V2.Colors.GoodThingVore}:Increases struggle strength] by [c/{$Mods.V2.Colors.Action}:75%].
-					'''
-				Flavor:
-					'''
-					It's a pair of Clover's stockings!
-					...uh, what do you want me to say about this
-					they're just enchanted socks
-					like
-					dude
-					'''
-			}
+			CloverStockings:
+				'''
+				Increase critical strike chance
+				Increase movement speed and makes your belly lighter
+				Increase struggling strength
+				Make you slightly luckier
+				'They're more like thigh high socks, honestly.'
+				{$Mods.V2.ItemTooltip.Generic.CheckTheAEM}
+				'''
 
-			MushroomHairpin: {
-				Short:
-					'''
-					Increased maximum prey swallowing size and food absorption rate
-					Increases your max number of minions by 1
-					{$Mods.V2.ItemTooltip.Generic.CheckTheAEM}
-					'''
-				Long:
-					'''
-					[c/{$Mods.V2.Colors.GoodThingVore}:Increases GLP] by [c/{$Mods.V2.Colors.Action}:7].
-					[c/{$Mods.V2.Colors.GoodThingVore}:Increases ABS] by [c/{$Mods.V2.Colors.Action}:7].
-					[c/{$Mods.V2.Colors.GoodThing}:Increases your maximum number of minions] by [c/{$Mods.V2.Colors.Action}:1].
-					'''
-				Flavor:
-					'''
-					A small hairpin which seems more akin to a cute, tiny glowing mushroom than an actual hairpin.
-					You can't help but wonder if it'd start growing more on your head if you were to wear it long enough.
-					'''
-			}
+			MushroomHairpin:
+				'''
+				Lets you summon more minions
+				Increases swallow strength and absorption efficiency
+				{$Mods.V2.ItemTooltip.Generic.CheckTheAEM}
+				'''
 
-			FungalDress: {
-				Short:
-					'''
-					Increased stomach size
-					Lowers stomach weight
-					Increases your max number of minions by 1
-					{$Mods.V2.ItemTooltip.Generic.CheckTheAEM}
-					'''
-				Long:
-					'''
-					[c/{$Mods.V2.Colors.GoodThingVore}:Increases TUM] by [c/{$Mods.V2.Colors.Action}:9].
-					[c/{$Mods.V2.Colors.GoodThingVore}:Decreases stomach weight] by [c/{$Mods.V2.Colors.Action}:20%].
-					'''
-				Flavor:
-					'''
-					A dress sewn from threads spun from glowing mushrooms and the other flora of the caves in which they're found.
-					It's a bit tight. You'd think that fairies known for becoming Really Fucking Fat(TM) would make stretchier clothes, but alas...
-					'''
-			}
+			FungalDress:
+				'''
+				Increased stomach size
+				Lowers stomach weight
+				Increases your max number of minions by 1
+				{$Mods.V2.ItemTooltip.Generic.CheckTheAEM}
+				'''
 
-			ShroomiteHairpin: {
-				Short:
-					'''
-					Increased maximum prey swallowing size, food absorption rate and acid strength
-					Increases your max number of minions by 3
-					{$Mods.V2.ItemTooltip.Generic.CheckTheAEM}
-					'''
-				Long:
-					'''
-					[c/{$Mods.V2.Colors.GoodThingVore}:Increases GLP] by [c/{$Mods.V2.Colors.Action}:19].
-					[c/{$Mods.V2.Colors.GoodThingVore}:Increases ABS] by [c/{$Mods.V2.Colors.Action}:19].
-					[c/{$Mods.V2.Colors.GoodThingVore}:Increases ACI] by [c/{$Mods.V2.Colors.Action}:6].
-					[c/{$Mods.V2.Colors.GoodThing}:Increases your maximum number of minions] by [c/{$Mods.V2.Colors.Action}:3].
-					'''
-				Flavor:
-					'''
-					A small hairpin which seems more akin to a cute, tiny glowing mushroom than an actual hairpin.
-					You can't help but wonder if it'd start growing more on your head if you were to wear it long enough.
+			ShroomiteHairpin:
+				'''
+				Increased maximum prey swallowing size, food absorption rate and acid strength
+				Increases your max number of minions by 3
+				{$Mods.V2.ItemTooltip.Generic.CheckTheAEM}
+				'''
 
-					The catch is that this one, which is covered in shroomite, cannot. It will, however, eventually consume that shroomite and start growing anyway.
-					'''
-			}
-
-			ShroomiteDress: {
-				Short:
-					'''
-					Increased stomach size and acid strength
-					Lowers stomach weight
-					Increases your max number of minions by 2
-					{$Mods.V2.ItemTooltip.Generic.CheckTheAEM}
-					'''
-				Long:
-					'''
-					[c/{$Mods.V2.Colors.GoodThingVore}:Increases TUM] by [c/{$Mods.V2.Colors.Action}:22].
-					[c/{$Mods.V2.Colors.GoodThingVore}:Increases ACI] by [c/{$Mods.V2.Colors.Action}:6].
-					[c/{$Mods.V2.Colors.GoodThingVore}:Decreases stomach weight] by [c/{$Mods.V2.Colors.Action}:40%].
-					[c/{$Mods.V2.Colors.GoodThing}:Increases your maximum number of minions] by [c/{$Mods.V2.Colors.Action}:2].
-					'''
-				Flavor:
-					'''
-					A large fungal fairy dress, now well-reinforced with shroomite and similar stronger materials.
-					You had all the right materials to make it bigger, and yet... It's still small. Are you into this, or..?
-					'''
-			}
+			ShroomiteDress:
+				'''
+				Increased stomach size and acid strength
+				Lowers stomach weight
+				Increases your max number of minions by 2
+				{$Mods.V2.ItemTooltip.Generic.CheckTheAEM}
+				'''
 		}
 
 		CheatItems: {
 			RoseFlower: {
 				Short:
 					'''
-					Gives you the same predatory prowess that Rose has, at no cost whatsoever
+					Grants you a glimpse into the life of a very hungry Rose, at no cost
 					{$Mods.V2.ItemTooltip.Generic.CheckTheAEM}
 					'''
 				Long:

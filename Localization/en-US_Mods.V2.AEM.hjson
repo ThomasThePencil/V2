@@ -30,8 +30,9 @@ Items: {
 					'''
 					Can be worn as a necklace.
 					While worn, confers the following effects:
-					> [c/{$Mods.V2.Colors.Action}:All of your attacks] gain [c/{$Mods.V2.Colors.Yellow}:+{SharkToothNecklaceArmorPen} armor penetration].
-					> [c/{$Mods.V2.Colors.Lime}:+{SharkToothNecklacePredPoints} point] in [c/{$Mods.V2.Colors.Green}:GLP and ACI pred stats].
+					> [c/{$Mods.V2.Colors.Aqua}:+{SharkToothNecklaceArmorPen}] [c/{$Mods.V2.Colors.Yellow}:armor penetration].
+					> [c/{$Mods.V2.Colors.Aqua}:+{SharkToothNecklaceGLP} [c/{$Mods.V2.Colors.Green}:GLP points].
+					> [c/{$Mods.V2.Colors.Aqua}:+{SharkToothNecklaceACI} [c/{$Mods.V2.Colors.Green}:ACI points].
 					'''
 			}
 
@@ -41,8 +42,9 @@ Items: {
 					'''
 					Can be worn as a necklace.
 					While worn, confers the following effects:
-					> [c/{$Mods.V2.Colors.Action}:All of your attacks] gain [c/{$Mods.V2.Colors.Yellow}:+{StingerNecklaceArmorPen} armor penetration].
-					> [c/{$Mods.V2.Colors.Lime}:+{StingerNecklacePredPoints} point] in [c/{$Mods.V2.Colors.Green}:GLP and ACI pred stats].
+					> [c/{$Mods.V2.Colors.Aqua}:+{StingerNecklaceArmorPen}] [c/{$Mods.V2.Colors.Yellow}:armor penetration].
+					> [c/{$Mods.V2.Colors.Aqua}:+{StingerNecklaceGLP} [c/{$Mods.V2.Colors.Green}:GLP points].
+					> [c/{$Mods.V2.Colors.Aqua}:+{StingerNecklaceACI} [c/{$Mods.V2.Colors.Green}:ACI points].
 					> [c/{$Mods.V2.Colors.Yellow}:+{StingerNecklaceCritDMG} critical strike damage].
 					'''
 			}
@@ -55,9 +57,9 @@ Items: {
 					'''
 					Can be worn in accessory slots.
 					While worn, confers the following effects:
-					> The health regeneration reductions from [c/{$Mods.V2.Colors.DarkRed}:Bleeding], [c/{$Mods.V2.Colors.DarkRed}:Heavy Bleeding], and [c/{$Mods.V2.Colors.DarkRed}:Fatal Bleeding] are [c/{$Mods.V2.Colors.Green}:reduced by {AdhesiveBandageBleedRegenReducReduc].
-					> The health loss per attack from [c/{$Mods.V2.Colors.DarkRed}:Bleeding], [c/{$Mods.V2.Colors.DarkRed}:Heavy Bleeding], and [c/{$Mods.V2.Colors.DarkRed}:Fatal Bleeding] is [c/{$Mods.V2.Colors.Green}:reduced by {AdhesiveBandageBleedAttackHealthLossReduc}]. [c/{$Mods.V2.Colors.DarkGray}:(Rounds down.)]
-					> [c/{$Mods.V2.Colors.DarkGreen}:Softened] requires [c/{$Mods.V2.Colors.Yellow}:+{AdhesiveBandageSoftenedDMG} more digestion damage taken] to gain a stack.
+					> The health regeneration reductions from [c/{$Mods.V2.Colors.DarkRed}:Bleeding], [c/{$Mods.V2.Colors.DarkRed}:Heavy Bleeding], and [c/{$Mods.V2.Colors.DarkRed}:Fatal Bleeding] are [c/{$Mods.V2.Colors.Lime}:reduced by] [c/{$Mods.V2.Colors.Aqua}:{AdhesiveBandageBleedRegenReducReduc}].
+					> The health loss per attack from [c/{$Mods.V2.Colors.DarkRed}:Bleeding], [c/{$Mods.V2.Colors.DarkRed}:Heavy Bleeding], and [c/{$Mods.V2.Colors.DarkRed}:Fatal Bleeding] is [c/{$Mods.V2.Colors.Lime}:reduced by] [c/{$Mods.V2.Colors.Aqua}:{AdhesiveBandageBleedAttackHealthLossReduc}]. [c/{$Mods.V2.Colors.DarkGray}:(Rounds down.)]
+					> [c/{$Mods.V2.Colors.DarkGreen}:Softened] requires [c/{$Mods.V2.Colors.Aqua}:+{AdhesiveBandageSoftenedDMG}] [c/{$Mods.V2.Colors.Green}:more digestion damage taken] to gain a stack.
 					[c/{$Mods.V2.Colors.Red}:Destroyed] when durability is depleted by digestion damage.
 					'''
 			}
@@ -68,11 +70,129 @@ Items: {
 					'''
 					Can be worn in accessory slots.
 					While worn, confers the following effects:
-					> The health regeneration reductions from [c/{$Mods.V2.Colors.DarkRed}:Bleeding], [c/{$Mods.V2.Colors.DarkRed}:Heavy Bleeding], and [c/{$Mods.V2.Colors.DarkRed}:Fatal Bleeding] are [c/{$Mods.V2.Colors.Green}:reduced by {MedicatedBandageBleedRegenReducReduc].
-					> The health loss per attack from [c/{$Mods.V2.Colors.DarkRed}:Bleeding], [c/{$Mods.V2.Colors.DarkRed}:Heavy Bleeding], and [c/{$Mods.V2.Colors.DarkRed}:Fatal Bleeding] is [c/{$Mods.V2.Colors.Green}:reduced by {MedicatedBandageBleedAttackHealthLossReduc}]. [c/{$Mods.V2.Colors.DarkGray}:(Rounds down.)]
-					> [c/{$Mods.V2.Colors.DarkGreen}:Softened] requires [c/{$Mods.V2.Colors.Yellow}:+{MedicatedBandageSoftenedDMG} more digestion damage taken] to gain a stack.
-					> Grants [c/{$Mods.V2.Colors.Green}:immunity] to [c/{$Mods.V2.Colors.Green}:Poisoned].
+					> The health regeneration reductions from [c/{$Mods.V2.Colors.DarkRed}:Bleeding], [c/{$Mods.V2.Colors.DarkRed}:Heavy Bleeding], and [c/{$Mods.V2.Colors.DarkRed}:Fatal Bleeding] are [c/{$Mods.V2.Colors.Lime}:reduced by] [c/{$Mods.V2.Colors.Aqua}:{MedicatedBandageBleedRegenReducReduc}].
+					> The health loss per attack from [c/{$Mods.V2.Colors.DarkRed}:Bleeding], [c/{$Mods.V2.Colors.DarkRed}:Heavy Bleeding], and [c/{$Mods.V2.Colors.DarkRed}:Fatal Bleeding] is [c/{$Mods.V2.Colors.Lime}:reduced by] [c/{$Mods.V2.Colors.Aqua}:{MedicatedBandageBleedAttackHealthLossReduc}]. [c/{$Mods.V2.Colors.DarkGray}:(Rounds down.)]
+					> [c/{$Mods.V2.Colors.DarkGreen}:Softened] requires [c/{$Mods.V2.Colors.Aqua}:+{MedicatedBandageSoftenedDMG}] [c/{$Mods.V2.Colors.Green}:more digestion damage taken] to gain a stack.
+					> Grants [c/{$Mods.V2.Colors.Lime}:immunity] to [c/{$Mods.V2.Colors.Green}:Poisoned].
 					[c/{$Mods.V2.Colors.Red}:Destroyed] when durability is depleted by digestion damage.
+					'''
+			}
+		}
+	}
+
+	Armor: {
+		CloversSet: {
+			HeadAccessories: {
+				Name: "{$Mods.V2.ItemName.Voraria.Armor.CloverHeadAccessories}"
+				Overview:
+					'''
+					Can be worn in the head armor slot.
+					While worn, confers the following effects:
+					> [c/{$Mods.V2.Colors.Action}:+{CloverHeadAccsCritChance}] [c/{$Mods.V2.Colors.GoodThing}:critical strike chance].
+					> [c/{$Mods.V2.Colors.Action}:+{CloverHeadAccsLuck}] [c/{$Mods.V2.Colors.Lime}:luck].
+					> [c/{$Mods.V2.Colors.Action}:+{CloverHeadAccsGLP}] [c/{$Mods.V2.Colors.Green}:GLP points].
+					> [c/{$Mods.V2.Colors.Action}:+{CloverHeadAccsStruggleStrength}] [c/{$Mods.V2.Colors.GoodThingVore}:struggle strength].
+					'''
+				Flavor:
+					'''
+					Clover's choice of headwear! It's an amalgamation of different things you w- wear on your head, s- stuffed into a single slot. It consists of...l- let's see...
+					- A four-leaf clover...h- hairpin? Hatpin? Do you call a hat's h- hairpin a hatpin...?
+					- An awfully bright top hat. I- I think it looks cute on her! M- makes her look bigger and- ...a- and h- hungrier than she really is...
+					- 'Felt Goggles'...o- or, well, she calls them that, despite them n- not actually being made of felt.
+					At first, Clover didn't actually l- like green that much...b- but eventually, it settled on her! I- I just wish she'd l- let me do the same...
+					'''
+			}
+			Sweater: {
+				Name: "{$Mods.V2.ItemName.Voraria.Armor.CloverSweater}"
+				Overview:
+					'''
+					Can be worn in the torso armor slot.
+					While worn, confers the following effects:
+					> [c/{$Mods.V2.Colors.Action}:+{CloverSweaterCritChance}] [c/{$Mods.V2.Colors.GoodThing}:critical strike chance].
+					> [c/{$Mods.V2.Colors.Action}:+{CloverSweaterLuck}] [c/{$Mods.V2.Colors.Lime}:luck].
+					> [c/{$Mods.V2.Colors.Action}:+{CloverSweaterTUM}] [c/{$Mods.V2.Colors.Green}:TUM points].
+					> [c/{$Mods.V2.Colors.Action}:+{CloverSweaterABS}] [c/{$Mods.V2.Colors.Green}:ABS points].
+					> [c/{$Mods.V2.Colors.Action}:+{CloverSweaterStruggleStrength}] [c/{$Mods.V2.Colors.GoodThingVore}:struggle strength].
+					'''
+				Flavor:
+					'''
+					One of Clover's m- many sweaters! I- it's VERY soft and comfortable; did you know it's e- enchanted? I've tried to a- ask where it was made, but she never wants to t- tell me...
+					'''
+			Stockings: {
+				Name: "{$Mods.V2.ItemName.Voraria.Armor.CloverStockings}"
+				Overview:
+					'''
+					Can be worn in the feet armor slot.
+					While worn, confers the following effects:
+					> [c/{$Mods.V2.Colors.Action}:+{CloverStockingsCritChance}] [c/{$Mods.V2.Colors.GoodThing}:critical strike chance].
+					> [c/{$Mods.V2.Colors.Action}:+{CloverStockingsLuck}] [c/{$Mods.V2.Colors.Lime}:luck].
+					> [c/{$Mods.V2.Colors.Action}:+{CloverStockingsMoveSpeed}] [c/{$Mods.V2.Colors.Lime}:move speed].
+					> [c/{$Mods.V2.Colors.Action}:-{CloverStockingsStomachWeightReduction}] [c/{$Mods.V2.Colors.GoodThing}:critical strike chance].
+					> [c/{$Mods.V2.Colors.Action}:+{CloverStockingsStruggleStrength}] [c/{$Mods.V2.Colors.GoodThingVore}:struggle strength].
+					'''
+				Flavor:
+					'''
+					It's a pair of Clover's s- stockings! They look cute on her, and they r- really bring out her calves...
+
+					...I- I don't have much else to say about them...s- sorry...
+					'''
+			}
+		}
+		FungalFairySet: {
+			Hairpin: {
+				Name: "{$Mods.V2.ItemName.Voraria.Armor.MushroomHairpin}"
+				Long:
+					'''
+					> [c/{$Mods.V2.Colors.Action}:+{FungalHairpinGLP}] [c/{$Mods.V2.Colors.Green}:GLP points].
+					> [c/{$Mods.V2.Colors.Action}:+{FungalHairpinABS}] [c/{$Mods.V2.Colors.Green}:ABS points].
+					> Grants [c/{$Mods.V2.Colors.Action}:+{FungalHairpinABS}] [c/{$Mods.V2.Colors.GoodThing}:minion slot].
+					'''
+				Flavor:
+					'''
+					I- is that a mushroom...? Wait, no, i- it's a hairpin! Sorry, it just looked a LOT like a m- mushroom...
+					...do you think it'd start g- growing on your head if you l- left it there long enough?
+					'''
+			}
+			Dress: {
+				Name: "{$Mods.V2.ItemName.Voraria.Armor.FungalDress}"
+				Long:
+					'''
+					[c/{$Mods.V2.Colors.GoodThingVore}:Increases TUM] by [c/{$Mods.V2.Colors.Action}:9].
+					[c/{$Mods.V2.Colors.GoodThingVore}:Decreases stomach weight] by [c/{$Mods.V2.Colors.Action}:20%].
+					'''
+				Flavor:
+					'''
+					[TO BE WRITTEN]
+					'''
+			}
+		}
+		ShroomiteFairySet: {
+			Hairpin: {
+				Name: "{$Mods.V2.ItemName.Voraria.Armor.ShroomiteHairpin}"
+				Overview:
+					'''
+					> [c/{$Mods.V2.Colors.Action}:+{FungalHairpinGLP}] [c/{$Mods.V2.Colors.Green}:GLP points].
+					> [c/{$Mods.V2.Colors.Action}:+{FungalHairpinABS}] [c/{$Mods.V2.Colors.Green}:ABS points].
+					> [c/{$Mods.V2.Colors.Action}:+{FungalHairpinACI}] [c/{$Mods.V2.Colors.Green}:ACI points].
+					> Grants [c/{$Mods.V2.Colors.Action}:+{FungalHairpinABS}] [c/{$Mods.V2.Colors.GoodThing}:minion slots].
+					'''
+				Flavor:
+					'''
+					[TO BE WRITTEN]
+					'''
+			}
+			Dress: {
+				Name: "{$Mods.V2.ItemName.Voraria.Armor.ShroomiteDress}"
+				Overview:
+					'''
+					[c/{$Mods.V2.Colors.GoodThingVore}:Increases TUM] by [c/{$Mods.V2.Colors.Action}:22].
+					[c/{$Mods.V2.Colors.GoodThingVore}:Increases ACI] by [c/{$Mods.V2.Colors.Action}:6].
+					[c/{$Mods.V2.Colors.GoodThingVore}:Decreases stomach weight] by [c/{$Mods.V2.Colors.Action}:40%].
+					[c/{$Mods.V2.Colors.GoodThing}:Increases your maximum number of minions] by [c/{$Mods.V2.Colors.Action}:2].
+					'''
+				Flavor:
+					'''
+					[TO BE WRITTEN]
 					'''
 			}
 		}
@@ -80,7 +200,7 @@ Items: {
 
 	Tools: {
 		PredToggleRod: {
-			Name: Rod of Objectum
+			Name: "{$Mods.V2.ItemName.Voraria.Tools.PredToggleRod}"
 			Overview:
 				'''
 				Can be used in the hotbar or as a cursor item.
