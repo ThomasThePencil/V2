@@ -11,7 +11,6 @@ public class Bee : GlobalNPC
 
 	public override void SetDefaults(NPC entity)
 	{
-		
 		entity.AsFood().OnDigestedBy += OnDigestedBy;
 	}
 

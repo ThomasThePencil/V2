@@ -25,10 +25,10 @@ Items: {
 	Accessories: {
 		Offensive: {
 			SharkToothNecklace: {
-				Name: Shark Tooth Necklace
+				Name: "{$Mods.V2.ItemName.Vanilla.Accessories.SharkToothNecklace}"
 				Overview:
 					'''
-					Can be worn as a necklace.
+					Can be worn as a necklace accessory.
 					While worn, confers the following effects:
 					> [c/{$Mods.V2.Colors.Aqua}:+{SharkToothNecklaceArmorPen}] [c/{$Mods.V2.Colors.Yellow}:armor penetration].
 					> [c/{$Mods.V2.Colors.Aqua}:+{SharkToothNecklaceGLP} [c/{$Mods.V2.Colors.Green}:GLP points].
@@ -37,10 +37,10 @@ Items: {
 			}
 
 			StingerNecklace: {
-				Name: Stinger Necklace
+				Name: "{$Mods.V2.ItemName.Vanilla.Accessories.StingerNecklace}"
 				Overview:
 					'''
-					Can be worn as a necklace.
+					Can be worn as a necklace accessory.
 					While worn, confers the following effects:
 					> [c/{$Mods.V2.Colors.Aqua}:+{StingerNecklaceArmorPen}] [c/{$Mods.V2.Colors.Yellow}:armor penetration].
 					> [c/{$Mods.V2.Colors.Aqua}:+{StingerNecklaceGLP} [c/{$Mods.V2.Colors.Green}:GLP points].
@@ -52,7 +52,7 @@ Items: {
 
 		Defensive: {
 			AdhesiveBandage: {
-				Name: Adhesive Bandage
+				Name: "{$Mods.V2.ItemName.Vanilla.Accessories.AdhesiveBandage}"
 				Overview:
 					'''
 					Can be worn in accessory slots.
@@ -65,7 +65,7 @@ Items: {
 			}
 
 			MedicatedBandage: {
-				Name: Medicated Bandage
+				Name: "{$Mods.V2.ItemName.Vanilla.Accessories.MedicatedBandage}"
 				Overview:
 					'''
 					Can be worn in accessory slots.

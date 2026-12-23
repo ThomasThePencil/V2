@@ -1665,6 +1665,14 @@ PredPlayerGoals: {
 }
 
 ItemName: {
+	Vanilla: {
+		Accessories: {
+			AdhesiveBandage: Adhesive Bandage
+			MedicatedBandage: Medicated Bandage
+			SharkToothNecklace: Shark Tooth Necklace
+			StingerNecklace: Stinger Necklace
+		}
+	}
 	Voraria: {
 		CheatItems: {
 			RoseFlower: Rose's Flower Pin
